@@ -2,7 +2,7 @@
 # VIGTIGT: Ret linjen "repo" herunder, så den passer til dit GitHub brugernavn og repository.
 backend:
   name: github
-  repo: BRUGERNAVN/anton-hjemmeside
+  repo: Antonfro1122/anton-hjemmeside
   branch: main
 
 # Hvor billeder gemmes, og hvordan de skrives i datafilen
