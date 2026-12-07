@@ -1,0 +1,41 @@
+{
+  "forsidebillede": {
+    "billede": "img/elemigo.jpg",
+    "fokus": "midt",
+    "linje1": "Enkel kunst.",
+    "linje2": "Tydelig symbolik.",
+    "linje3": "Stærke farver.",
+    "knaptekst": "Udforsk",
+    "billedtekst1": "Vis mig vej elemigo!",
+    "billedtekst2": "Akryl på lærred, 80 × 60 cm"
+  },
+  "lobende_tekst": {
+    "tekst": "Akryl på lærred, Originaler, Plakater fra 499 kr., Sorø Danmark, Enkel kunst, Tydelig symbolik, Stærke farver"
+  },
+  "intro": {
+    "lille_overskrift": "Kunstmaler · Sorø",
+    "stor_tekst": "Anton Frøkjær‑Jensen maler *enkle billeder* med en tydelig symbolik, hvor den samme lille figur med bøllehat går igen fra lærred til lærred.",
+    "tekst": "Malerierne er udført i akryl på lærred i stærke, klare farver. Hvert værk sælges som unikt original, og udvalgte motiver fås også som plakat."
+  },
+  "udvalgte": {
+    "overskrift": "Originaler",
+    "antal": 4
+  },
+  "plakat_baand": {
+    "lille_overskrift": "Prints af originalerne",
+    "linje1": "Plakater",
+    "linje2": "fra 499 kr.",
+    "tekst": "Antons malerier fås også som plakater i flere formater. En god måde at tage universet med hjem.",
+    "knaptekst": "Se plakater",
+    "billede1": "",
+    "billede2": ""
+  },
+  "om_kunstneren": {
+    "billede": "img/bonden.jpg",
+    "lille_overskrift": "Om kunstneren",
+    "linje1": "18 år, fra Sorø,",
+    "linje2": "med pensel i hånden.",
+    "tekst": "Anton tror på, at et billede ikke behøver at være kompliceret for at sige noget. Få former og klare farver giver plads til, at du selv kan fortolke.",
+    "linktekst": "Læs mere"
+  }
+}

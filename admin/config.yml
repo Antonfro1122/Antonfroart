@@ -1,0 +1,128 @@
+# Redigeringspanel for Anton Frøkjær-Jensens hjemmeside.
+# VIGTIGT: Ret linjen "repo" herunder, så den passer til dit GitHub brugernavn og repository.
+backend:
+  name: github
+  repo: BRUGERNAVN/anton-hjemmeside
+  branch: main
+
+# Hvor billeder gemmes, og hvordan de skrives i datafilen
+media_folder: img
+public_folder: img
+
+collections:
+  - name: indhold
+    label: Hjemmesidens indhold
+    files:
+      - name: forside
+        label: Forside (billeder og tekster)
+        file: data/forside.json
+        format: json
+        fields:
+          - name: forsidebillede
+            label: Stort forsidebillede
+            widget: object
+            fields:
+              - { name: billede, label: Billede, widget: image, hint: "Et bredt billede virker bedst. Det fylder hele skærmen." }
+              - name: fokus
+                label: Hvilken del af billedet skal altid kunne ses
+                widget: select
+                default: midt
+                options:
+                  - { label: Toppen, value: top }
+                  - { label: Midten, value: midt }
+                  - { label: Bunden, value: bund }
+              - { name: linje1, label: "Overskrift, linje 1", widget: string, required: false }
+              - { name: linje2, label: "Overskrift, linje 2 (kursiv)", widget: string, required: false }
+              - { name: linje3, label: "Overskrift, linje 3", widget: string, required: false }
+              - { name: knaptekst, label: Knaptekst, widget: string, required: false }
+              - { name: billedtekst1, label: "Lille tekst nederst til højre, linje 1", widget: string, required: false }
+              - { name: billedtekst2, label: "Lille tekst nederst til højre, linje 2", widget: string, required: false }
+          - name: lobende_tekst
+            label: Løbende tekst under billedet
+            widget: object
+            fields:
+              - { name: tekst, label: Ord, widget: string, required: false, hint: "Adskil med komma. Tomt felt skjuler båndet." }
+          - name: intro
+            label: Introduktion
+            widget: object
+            fields:
+              - { name: lille_overskrift, label: Lille overskrift, widget: string, required: false }
+              - { name: stor_tekst, label: Stor tekst, widget: text, required: false, hint: "Sæt *stjerner* omkring ord, der skal være kursive og røde." }
+              - { name: tekst, label: Brødtekst, widget: text, required: false, hint: "Lav en tom linje mellem afsnit." }
+          - name: udvalgte
+            label: Udvalgte malerier
+            widget: object
+            fields:
+              - { name: overskrift, label: Overskrift, widget: string, required: false }
+              - { name: antal, label: "Antal malerier der vises", widget: number, value_type: int, min: 1, max: 12, default: 4 }
+          - name: plakat_baand
+            label: Plakatbånd
+            widget: object
+            fields:
+              - { name: lille_overskrift, label: Lille overskrift, widget: string, required: false }
+              - { name: linje1, label: "Overskrift, linje 1", widget: string, required: false }
+              - { name: linje2, label: "Overskrift, linje 2 (kursiv)", widget: string, required: false }
+              - { name: tekst, label: Tekst, widget: text, required: false }
+              - { name: knaptekst, label: Knaptekst, widget: string, required: false }
+              - { name: billede1, label: "Billede 1 (valgfrit)", widget: image, required: false, hint: "Tomt felt viser automatisk den første plakat i ramme." }
+              - { name: billede2, label: "Billede 2 (valgfrit)", widget: image, required: false, hint: "Tomt felt viser automatisk den anden plakat i ramme." }
+          - name: om_kunstneren
+            label: Om kunstneren
+            widget: object
+            fields:
+              - { name: billede, label: Billede, widget: image }
+              - { name: lille_overskrift, label: Lille overskrift, widget: string, required: false }
+              - { name: linje1, label: "Overskrift, linje 1", widget: string, required: false }
+              - { name: linje2, label: "Overskrift, linje 2 (kursiv)", widget: string, required: false }
+              - { name: tekst, label: Tekst, widget: text, required: false, hint: "Lav en tom linje mellem afsnit." }
+              - { name: linktekst, label: Linktekst, widget: string, required: false }
+
+      - name: vaerker
+        label: Værker (malerier og plakater)
+        file: data/vaerker.json
+        format: json
+        fields:
+          - name: vaerker
+            label: Værker
+            label_singular: værk
+            widget: list
+            summary: "{{fields.titel}}"
+            hint: "Rækkefølgen her er rækkefølgen på hjemmesiden. Træk i et værk for at flytte det."
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: billede, label: "Billede af maleriet (uden ramme, beskåret til kanten)", widget: image }
+              - { name: billede_i_rum, label: "Billede af maleriet på en væg (valgfrit)", widget: image, required: false }
+              - name: format
+                label: Format
+                widget: select
+                default: staaende
+                options:
+                  - { label: Stående, value: staaende }
+                  - { label: Liggende, value: liggende }
+                  - { label: Kvadratisk, value: kvadratisk }
+              - { name: kort_tekst, label: "Kort tekst (én sætning)", widget: string, required: false }
+              - { name: tekst, label: Beskrivelse, widget: text, required: false, hint: "Lav en tom linje mellem afsnit." }
+              - { name: vis_original, label: "Vis originalen under Malerier", widget: boolean, default: true }
+              - { name: original_solgt, label: "Originalen er solgt", widget: boolean, default: false }
+              - { name: original_storrelse, label: "Størrelse på originalen", widget: string, required: false, hint: "Fx 80 × 60 cm" }
+              - { name: original_pris, label: "Pris på originalen (kr.)", widget: number, value_type: int, required: false }
+              - { name: vis_plakat, label: "Sælg som plakat", widget: boolean, default: false }
+              - { name: plakat_udsolgt, label: "Plakaten er udsolgt", widget: boolean, default: false }
+              - { name: plakat_storrelse, label: "Størrelse på plakaten", widget: string, required: false, hint: "Fx 40 × 30 cm" }
+              - { name: plakat_pris, label: "Pris på plakaten (kr.)", widget: number, value_type: int, default: 499, required: false }
+
+      - name: udstillinger
+        label: Udstillinger
+        file: data/udstillinger.json
+        format: json
+        fields:
+          - name: udstillinger
+            label: Udstillinger
+            label_singular: udstilling
+            widget: list
+            summary: "{{fields.aar}} · {{fields.titel}}"
+            fields:
+              - { name: aar, label: År, widget: string }
+              - { name: titel, label: Titel, widget: string }
+              - { name: sted, label: "Sted (galleri, by)", widget: string }
+              - { name: note, label: "Note (fx separatudstilling)", widget: string, required: false }
